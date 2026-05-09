@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Usuario</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --ink: #1a1208;
+      --warm: #c8a96e;
+      --rust: #b5451b;
+      --sage: #4a6741;
+      --mist: #e8e0d0;
+      --shadow: rgba(26,18,8,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px var(--shadow);
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+    }
+
+    .logo span {
+      color: var(--warm);
+      font-style: italic;
+    }
+
+    .header-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm);
+      opacity: 0.8;
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 8px 8px 0 var(--ink), 0 0 0 1px var(--ink);
+      width: 100%;
+      max-width: 560px;
+      overflow: hidden;
+      animation: slideUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PROFILE SECTION ── */
+    .profile-section {
+      background: var(--ink);
+      padding: 2.5rem 2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .profile-section::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0; right: 0;
+      height: 30px;
+      background: #fff;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 100px;
+      height: 100px;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--warm);
+      display: block;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 26px;
+      height: 26px;
+      background: var(--warm);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      border: 2px solid var(--ink);
+    }
+
+    .profile-label {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: 0.01em;
+    }
+
+    .profile-sub {
+      font-size: 0.8rem;
+      color: var(--warm);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: -0.5rem;
+    }
+
+    /* ── FORM BODY ── */
+    .form-body {
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin: 1.5rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--mist);
+    }
+
+    .section-title:first-child { margin-top: 0; }
+
+    .field {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    label .required {
+      color: var(--rust);
+      margin-left: 2px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--mist);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #faf8f4;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--ink);
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    input.valid   { border-color: var(--sage); }
+    input.invalid { border-color: var(--rust); }
+
+    .hint {
+      font-size: 0.74rem;
+      color: #888;
+      margin-top: 0.35rem;
+    }
+
+    .error-msg {
+      font-size: 0.74rem;
+      color: var(--rust);
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .error-msg.show { display: block; }
+
+    /* password strength */
+    .strength-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--mist);
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 2px;
+      transition: width 0.3s, background 0.3s;
+    }
+
+    .strength-label {
+      font-size: 0.72rem;
+      margin-top: 0.3rem;
+      color: #888;
+    }
+
+    /* color + date row */
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    input[type="color"] {
+      padding: 0.3rem 0.4rem;
+      height: 44px;
+      cursor: pointer;
+    }
+
+    input[type="date"] { cursor: pointer; }
+
+    /* checkbox */
+    .check-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .check-field input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    .check-field label {
+      font-size: 0.8rem;
+      color: #555;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .check-field label a {
+      color: var(--rust);
+      text-decoration: underline;
+    }
+
+    /* submit */
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      border-radius: 2px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      box-shadow: 4px 4px 0 var(--warm);
+    }
+
+    .btn-submit:hover {
+      background: var(--rust);
+      transform: translate(-2px,-2px);
+      box-shadow: 6px 6px 0 var(--warm);
+    }
+
+    .btn-submit:active {
+      transform: translate(2px,2px);
+      box-shadow: 2px 2px 0 var(--warm);
+    }
+
+    /* success toast */
+    .toast {
+      display: none;
+      background: var(--sage);
+      color: #fff;
+      text-align: center;
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      margin-top: 1rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .toast.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.78rem;
+      opacity: 0.9;
+      letter-spacing: 0.04em;
+    }
+
+    footer span { color: var(--warm); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      header { padding: 1rem 1.2rem; }
+      .logo { font-size: 1.25rem; }
+      .form-body { padding: 1.5rem 1.2rem 2rem; }
+      .profile-section { padding: 2rem 1.2rem 1.6rem; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="logo">folio<span>.</span>register</div>
+  <div class="header-tag">Actividad 1 — HTML</div>
+</header>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main>
+  <div class="card">
+
+    <!-- Profile banner -->
+    <div class="profile-section">
+      <div class="avatar-wrapper">
+        <img
+          src="https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=b6e3f4"
+          alt="Foto de perfil"
+          id="profileImg"
+          onerror="this.src='https://placehold.co/100x100/c8a96e/1a1208?text=👤'"
+        />
+        <div class="avatar-badge">📷</div>
+      </div>
+      <div class="profile-label">Crear Cuenta</div>
+      <div class="profile-sub">Registro de usuario</div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-body">
+      <form id="registroForm" novalidate>
+
+        <!-- Sección 1: Info personal -->
+        <div class="section-title">Información Personal</div>
+
+        <div class="field">
+          <label for="nombre">Nombre completo <span class="required">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana García" required />
+          <div class="error-msg" id="err-nombre">Por favor ingresa tu nombre.</div>
+        </div>
+
+        <div class="field">
+          <label for="email">Correo electrónico <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required />
+          <div class="error-msg" id="err-email">Ingresa un correo válido.</div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="nacimiento">Fecha de nacimiento <span class="required">*</span></label>
+            <input type="date" id="nacimiento" name="nacimiento" required />
+            <div class="error-msg" id="err-nacimiento">Selecciona tu fecha de nacimiento.</div>
+          </div>
+
+          <div class="field">
+            <label for="color">Color favorito</label>
+            <input type="color" id="color" name="color" value="#c8a96e" title="Elige tu color favorito" />
+            <div class="hint">Tu color favorito 🎨</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pais">País <span class="required">*</span></label>
+          <input
+            list="paises-list"
+            id="pais"
+            name="pais"
+            placeholder="Escribe o selecciona tu país…"
+            autocomplete="off"
+            required
+          />
+          <datalist id="paises-list">
+            <option value="México">
+            <option value="Argentina">
+            <option value="Colombia">
+            <option value="Chile">
+            <option value="Perú">
+            <option value="Venezuela">
+            <option value="Ecuador">
+            <option value="Bolivia">
+            <option value="Paraguay">
+            <option value="Uruguay">
+            <option value="Guatemala">
+            <option value="Honduras">
+            <option value="El Salvador">
+            <option value="Nicaragua">
+            <option value="Costa Rica">
+            <option value="Panamá">
+            <option value="Cuba">
+            <option value="República Dominicana">
+            <option value="España">
+            <option value="Estados Unidos">
+          </datalist>
+          <div class="error-msg" id="err-pais">Selecciona o escribe tu país.</div>
+        </div>
+
+        <!-- Sección 2: Seguridad -->
+        <div class="section-title">Seguridad</div>
+
+        <div class="field">
+          <label for="password">Contraseña <span class="required">*</span></label>
+          <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres" required minlength="8" />
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <div class="strength-label" id="strengthLabel">Ingresa una contraseña</div>
+          <div class="error-msg" id="err-password">La contraseña debe tener al menos 8 caracteres.</div>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirmar contraseña <span class="required">*</span></label>
+          <input type="password" id="confirm" name="confirm" placeholder="Repite tu contraseña" required />
+          <div class="error-msg" id="err-confirm">Las contraseñas no coinciden.</div>
+        </div>
+
+        <!-- Términos -->
+        <div class="check-field" style="margin-top:1.2rem">
+          <input type="checkbox" id="terminos" name="terminos" required />
+          <label for="terminos">Acepto los <a href="#">términos y condiciones</a> y la <a href="#">política de privacidad</a>.</label>
+        </div>
+        <div class="error-msg" id="err-terminos">Debes aceptar los términos para continuar.</div>
+
+        <button type="submit" class="btn-submit">Crear mi cuenta →</button>
+
+        <div class="toast" id="toast">
+          ✅ ¡Registro exitoso! Bienvenido/a a la plataforma.
+        </div>
+
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  &copy; 2026 <span>folio.register</span> — Actividad 1 · Diseño Web Responsivo
+</footer>
+
+<script>
+  /* ── Password strength ── */
+  const pwInput = document.getElementById('password');
+  const fill    = document.getElementById('strengthFill');
+  const lbl     = document.getElementById('strengthLabel');
+
+  pwInput.addEventListener('input', () => {
+    const v = pwInput.value;
+    let score = 0;
+    if (v.length >= 8)  score++;
+    if (v.length >= 12) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+
+    const levels = [
+      { pct: '0%',   bg: 'transparent',   txt: 'Ingresa una contraseña' },
+      { pct: '25%',  bg: '#b5451b',        txt: 'Muy débil' },
+      { pct: '50%',  bg: '#e07b39',        txt: 'Débil' },
+      { pct: '75%',  bg: '#c8a96e',        txt: 'Aceptable' },
+      { pct: '90%',  bg: '#7aab6e',        txt: 'Fuerte' },
+      { pct: '100%', bg: '#4a6741',        txt: '¡Excelente!' },
+    ];
+
+    const l = levels[Math.min(score, 5)];
+    fill.style.width      = l.pct;
+    fill.style.background = l.bg;
+    lbl.textContent       = l.txt;
+  });
+
+  /* ── Validation helpers ── */
+  function showErr(id, show) {
+    document.getElementById('err-' + id).classList.toggle('show', show);
+  }
+
+  function markField(el, valid) {
+    el.classList.toggle('valid',   valid);
+    el.classList.toggle('invalid', !valid);
+  }
+
+  /* ── Live feedback ── */
+  document.getElementById('nombre').addEventListener('blur', function() {
+    const ok = this.value.trim().length >= 2;
+    markField(this, ok); showErr('nombre', !ok);
+  });
+
+  document.getElementById('email').addEventListener('blur', function() {
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value);
+    markField(this, ok); showErr('email', !ok);
+  });
+
+  document.getElementById('nacimiento').addEventListener('change', function() {
+    const ok = !!this.value;
+    markField(this, ok); showErr('nacimiento', !ok);
+  });
+
+  document.getElementById('pais').addEventListener('blur', function() {
+    const ok = this.value.trim().length >= 2;
+    markField(this, ok); showErr('pais', !ok);
+  });
+
+  document.getElementById('password').addEventListener('blur', function() {
+    const ok = this.value.length >= 8;
+    markField(this, ok); showErr('password', !ok);
+  });
+
+  document.getElementById('confirm').addEventListener('blur', function() {
+    const ok = this.value === pwInput.value && this.value !== '';
+    markField(this, ok); showErr('confirm', !ok);
+  });
+
+  /* ── Submit ── */
+  document.getElementById('registroForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    const nombre   = document.getElementById('nombre');
+    const email    = document.getElementById('email');
+    const nac      = document.getElementById('nacimiento');
+    const pais     = document.getElementById('pais');
+    const pw       = document.getElementById('password');
+    const conf     = document.getElementById('confirm');
+    const terminos = document.getElementById('terminos');
+
+    if (nombre.value.trim().length < 2)  { markField(nombre, false); showErr('nombre', true); valid = false; } else { markField(nombre, true); showErr('nombre', false); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { markField(email, false); showErr('email', true); valid = false; } else { markField(email, true); showErr('email', false); }
+    if (!nac.value)   { markField(nac, false); showErr('nacimiento', true); valid = false; } else { markField(nac, true); showErr('nacimiento', false); }
+    if (pais.value.trim().length < 2) { markField(pais, false); showErr('pais', true); valid = false; } else { markField(pais, true); showErr('pais', false); }
+    if (pw.value.length < 8) { markField(pw, false); showErr('password', true); valid = false; } else { markField(pw, true); showErr('password', false); }
+    if (conf.value !== pw.value || conf.value === '') { markField(conf, false); showErr('confirm', true); valid = false; } else { markField(conf, true); showErr('confirm', false); }
+    if (!terminos.checked) { showErr('terminos', true); valid = false; } else { showErr('terminos', false); }
+
+    if (valid) {
+      document.getElementById('toast').classList.add('show');
+      this.reset();
+      fill.style.width = '0%';
+      lbl.textContent = 'Ingresa una contraseña';
+      document.querySelectorAll('input').forEach(i => i.classList.remove('valid','invalid'));
+      setTimeout(() => document.getElementById('toast').classList.remove('show'), 4000);
+    }
+  });
+</script>
+</body>
+</html>
